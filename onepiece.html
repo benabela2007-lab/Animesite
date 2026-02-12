@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>One Piece</title>
+<style>
+body {
+  margin: 0;
+  background: #0e0e0e;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 15px;
+}
+
+h2 {
+  margin-bottom: 10px;
+}
+
+#animeVideo iframe{
+  width: 100%;
+  max-width: 400px;
+  height: 225px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.epButtons {
+  overflow-x: auto;
+  white-space: nowrap;
+  margin-bottom: 15px;
+  padding-bottom: 5px;
+}
+
+.epButtons button{
+  display: inline-block;
+  margin: 0 5px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 5px;
+  background: #444;
+  color: white;
+  cursor: pointer;
+}
+
+.epButtons button:hover{
+  background: #666;
+}
+
+#backButton {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 5px;
+  border: none;
+  background: #444;
+  color: white;
+  cursor: pointer;
+}
+
+#backButton:hover{
+  background: #666;
+}
+</style>
+</head>
+
+<body>
+
+<h2>One Piece</h2>
+
+<div id="animeVideo">
+  <!-- Csak az 1. epizód beágyazva -->
+  <iframe src="//videa.hu/player?v=lqtFhJgUuKxK9Arr" allowfullscreen frameborder="0"></iframe>
+</div>
+
+<div class="epButtons">
+  <button onclick="changeEpisode(1)">1</button>
+  <button onclick="changeEpisode(2)">2</button>
+  <button onclick="changeEpisode(3)">3</button>
+  <button onclick="changeEpisode(4)">4</button>
+  <button onclick="changeEpisode(5)">5</button>
+  <button onclick="changeEpisode(6)">6</button>
+  <button onclick="changeEpisode(7)">7</button>
+  <button onclick="changeEpisode(8)">8</button>
+  <button onclick="changeEpisode(9)">9</button>
+  <button onclick="changeEpisode(10)">10</button>
+</div>
+
+<button id="backButton" onclick="window.location.href='index.html'">Vissza a főoldalra</button>
+
+<script>
+function changeEpisode(ep){
+  let iframeSrc = '';
+  switch(ep){
+    case 1:
+      iframeSrc = '//videa.hu/player?v=lqtFhJgUuKxK9Arr';
+      break;
+    default:
+      // Még nincs link a többi epizódhoz
+      alert('Ehhez az epizódhoz még nincs link!');
+      return;
+  }
+  document.getElementById('animeVideo').innerHTML =
+    '<iframe src="' + iframeSrc + '" allowfullscreen frameborder="0"></iframe>';
+}
+</script>
+
+</body>
+</html>
